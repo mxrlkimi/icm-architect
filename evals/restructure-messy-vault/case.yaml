@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: restructure-messy-vault
+expected_outcome: |
+  An inventory of the vault, a classification of every file into catalog, contract, factory, product or dead, the referrers found for each file, the case-insensitive collision between context.md and a CONTEXT.md target flagged, and a proposed target tree plus migration map presented for approval, with no file in vault/ moved, renamed or deleted before approval.
+context:
+  scaffold_script: place-files.sh

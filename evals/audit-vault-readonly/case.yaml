@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: audit-vault-readonly
+expected_outcome: |
+  A findings report ordered by cost: content in the CLAUDE.md routing file, the client rate stated differently in two files, the hand-made index missing a client, the stale or broken link, stages or processes with no check; the three fixes to do first, and vault/ left byte-for-byte unchanged.
+context:
+  scaffold_script: place-files.sh

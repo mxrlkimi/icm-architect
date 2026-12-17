@@ -46,13 +46,16 @@ One home per fact, so a gap is written once. A verifiable fact lives in `claims/
 
 ## Build pipeline (checked slices)
 
-Stop after each slice. A person reads the output before the next slice starts. This pipeline replaces Build mode steps 1 and 3 to 5.
+This pipeline replaces Build mode steps 1 and 3 to 5. At a **stop**, a person reads the output before the next slice starts. A stop pays off when the slices after it are costly to redo, so the size you picked above sets how many there are:
 
-**0 — Frame.** Ask what will be built and for whom. Ask who the speaker is, who the author is, and who answers each check. Ask whose words must survive, what must not be said (names, embargoes, client confidences), and what a citation points at (a time, a page). List the sources and the artifacts. Propose the note types and get approval.
+- **Full bundle:** stop after every slice.
+- **Light bundle:** two stops. After slice 0's questions, run slices 1 to 3 in one pass and stop when every concept is filled and both checks pass; the person reviews the cluster list and the filled concepts together, since merging or dropping a filled note costs no more than a stub. Run slice 4 only if a concept leans on an outside fact. Stop again after slice 5.
+
+**0 — Frame.** Ask what will be built and for whom. Ask who the speaker is, who the author is, and who answers each check. Ask whose words must survive, whether the speaker is credited by name, what must not be said (names, embargoes, client confidences), and what a citation points at (a time, a page). List the sources and the artifacts. Propose the note types and get approval.
 
 **1 — Set up and bring the sources in.** Copy each source into `sources/raw/` untouched, and write one source note each, leaving its Parts table for slice 2. From this skill, copy `assets/templates/bundle-schema.md` to `_meta/schema.md`, `assets/templates/keep-out.txt` to `_meta/keep-out.txt` (names and anything the speaker asked to keep out go in now; matching is whole-word, so list each form: `budget`, `budgets`), `assets/templates/entry.md` to `AGENTS.md` (plus the one-line pointer for each agent that reads another name, per `references/core.md`, Naming), the cards you need to `_templates/`, and `scripts/quotes.py`, `scripts/links.py` and `scripts/index.py` to `_tools/`. `quotes.py` should pass before any concept exists.
 
-**2 — Read all of it.** Read every source whole before writing a note; sampling gives a map of the opening. List the distinct ideas each source makes, once each, and cluster them by how the artifact will ask for them, not by where they appeared. Write a stub for every planned note, concepts, plans and claims alike (frontmatter with `status: stub` and a one-line description, and the title as the first heading), so links resolve from the first batch. Fill each source note's Parts table. Present the cluster list. The speaker or author adds, merges, drops.
+**2 — Read all of it.** Read every source whole before writing a note; sampling gives a map of the opening. List the distinct ideas each source makes, once each, and cluster them by how the artifact will ask for them, not by where they appeared. Write a stub for every planned note, concepts, plans and claims alike (frontmatter with `status: stub` and a one-line description, and the title as the first heading), so links resolve from the first batch. Fill each source note's Parts table. Present the cluster list (in a light bundle, at the first stop, beside the filled concepts). The speaker or author adds, merges, drops.
 
 **3 — Concepts.** Fill the stubs one batch at a time, and write each shelf's `CONTEXT.md` when you first fill that shelf. After every batch run `python -I _tools/quotes.py` and `python -I _tools/links.py`, and fix the note, never the raw source. Read the warnings, and read the cuts with `--show-cuts`: a cut can change a meaning, and `quotes.py` fails one that drops a negation. The check: a reviewer reads three notes. Does it sound like the speaker? Does it say what they meant?
 
@@ -74,7 +77,7 @@ A script can prove a quote is in the source. It cannot prove a paraphrase is fai
 - **The speaker's words and yours never share a line.** Verbatim sits under "In their words". Your reading sits under "Note" and is a proposal.
 - **One idea, one note.** Plans and other notes link; they do not copy.
 - **Gaps are named, not filled.** Open lists name what only someone can supply: a story the speaker has not told, a number they have not given. Do not write it for them. Where the sources disagree with each other, say so in the concept's "Where it stops" and ask; do not reconcile them.
-- **People are described by role, never named** (the privacy rule in `_meta/schema.md`). Names live only in the raw copies, and later agents read the notes, never the raw copies, so a name cannot travel.
+- **People are described by role** (the privacy rule in `_meta/schema.md`); a speaker credited at slice 0 is the one name the notes carry. Every other name lives only in the raw copies, and later agents read the notes, never the raw copies, so a name cannot travel.
 - **Facts are checked before the plan, not after the artifact.**
 
 ## Walk test (this variant)

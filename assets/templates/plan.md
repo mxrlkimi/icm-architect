@@ -30,7 +30,7 @@ status: plan   # plan · drafted · built
 
 ## Claims to check before saying it
 
-- [{claims file}](../claims/{slug}.md), items {n}
+- [{claims file}](../claims/{slug}.md), items {n}, or "none" when the bundle has no `claims/` shelf
 
 ## Open
 

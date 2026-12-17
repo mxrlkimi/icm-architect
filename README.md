@@ -47,5 +47,6 @@ Then ask your agent to "ICM this", "structure this for agents", or "build me a w
 - `assets/templates/`: blank starters a workspace copies.
 - `scripts/`: optional standard-library Python 3 that a workspace copies into `_tools/`. They check that links and input paths resolve, draw a workspace (or several) as one interactive graph, generate indexes, rank notes for a search on large shelves, and check quotes against their sources. An agent without a shell can skip them.
 - `tests/`: behaviour checks for the scripts. Run `python -I -m unittest discover -s tests`.
+- `evals/`: test cases for the skill itself (a prompt, input files and checks per case), in the layout `claude plugin eval` reads.
 
 MIT licensed, like the protocol it serves.

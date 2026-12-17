@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: build-weekly-newsletter
+expected_outcome: |
+  A Pipeline workspace in newsletter/ with an AGENTS.md entry file, stages that follow the collect, pick, write, intro order the user described, a check at the pick stage that is Sam's review and a read-aloud check at the end, the voice rules in a shared factory folder, and every assumed default marked (assumed).

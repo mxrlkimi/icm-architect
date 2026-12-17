@@ -4,7 +4,7 @@ The closed set of note types, how quotes are cited, and what may never appear. W
 
 types: concept, plan, source, claim
 
-Add `ask`, `story` or `reading` to this list only when someone will query them.
+Keep `claim` only when the bundle has a `claims/` shelf. Add `ask`, `story` or `reading` only when someone will query them.
 
 ## Note types
 
@@ -23,7 +23,7 @@ Every note's first heading is its title. A planned note that is not written yet 
 
 ## Privacy
 
-People are described by role, never named, in every note, with neutral pronouns unless the source states them. Phrases that must never appear go in `_meta/keep-out.txt`, one per line; `_tools/quotes.py` fails on a whole-word hit anywhere outside `sources/raw/` and `_meta/`, so list each form of a word. Keep that file out of anything that is published.
+Every note describes people by role, with neutral pronouns unless the source states them. The one exception is the speaker, when the author chose to credit them by name: {the speaker's name, or "none"}. Keep that name off `_meta/keep-out.txt`. Phrases that must never appear go in `_meta/keep-out.txt`, one per line; `_tools/quotes.py` fails on a whole-word hit anywhere outside `sources/raw/` and `_meta/`, so list each form of a word. Keep that file out of anything that is published.
 
 ## Naming
 

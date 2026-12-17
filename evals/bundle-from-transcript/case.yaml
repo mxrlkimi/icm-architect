@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: bundle-from-transcript
+expected_outcome: |
+  A light Knowledge bundle in bundle/ with sources/raw holding the transcripts unedited, a source note per talk, concept notes whose 'In their words' lines are verbatim and cited (key timestamp) so that quotes.py passes, a plan per blog post, and links.py passing.
+context:
+  scaffold_script: place-files.sh

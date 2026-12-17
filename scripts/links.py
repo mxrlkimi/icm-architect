@@ -9,7 +9,10 @@ Checks every .md file outside dot-folders, node_modules/, _archive/, _templates/
 folder named with --skip:
   - markdown links [text](path), .md paths in consumes: / produces: frontmatter, and import
     lines such as @AGENTS.md (the one-line pointers CLAUDE.md and GEMINI.md hold).
-    Web links, #anchors, {placeholders} and [[wikilinks]] are not checked.
+    Web links, #anchors and {placeholders} are not checked.
+  - [[wikilinks]] and ![[embeds]], only when ROOT holds .obsidian/ (a declared Obsidian vault).
+    A wikilink resolves, as Obsidian resolves it, by its path from ROOT or by its file name
+    anywhere in the vault; |aliases and #headings are ignored.
   - backticked paths in list items under an Inputs heading, relative to the file or to ROOT.
     A reference (every-run) input must exist; any other input passes if its folder exists,
     since this run's output may not be made yet.
@@ -37,6 +40,7 @@ TICK = re.compile(r"`([^`\s]+)`")
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 LINK_KEYS = re.compile(r"^(?:consumes|produces):\s*(.+)$", re.M)
 IMPORT = re.compile(r"^@(\S+\.md)\s*$")
+WIKI = re.compile(r"!?\[\[([^\]|#^]*)[^\]]*\]\]")
 
 
 def front_matter(text):
@@ -95,6 +99,12 @@ def main():
     files = sorted(f for f in root.rglob("*.md")
                    if not any(p.startswith(".") or p in skip for p in f.relative_to(root).parts[:-1]))
     broken, nodes, edges, checked = [], [], [], 0
+    vault = (root / ".obsidian").is_dir()
+    by_name = {}
+    if vault:
+        for p in root.rglob("*"):
+            if p.is_file() and not any(x.startswith(".") for x in p.relative_to(root).parts):
+                by_name.setdefault(p.name.lower(), p)
 
     def link(f, rel, target):
         nonlocal checked
@@ -109,6 +119,20 @@ def main():
                 edges.append((rel, Path(os.path.relpath(path, root)).as_posix()))
             except ValueError:  # another drive
                 pass
+
+    def wikilink(f, rel, target):
+        nonlocal checked
+        target = target.strip()
+        if not target or "{" in target:
+            return  # a link to a heading in the same note, or a template placeholder
+        checked += 1
+        name = target if re.search(r"\.\w{1,5}$", target) else target + ".md"
+        hit = next((p for p in (root / name, f.parent / name) if p.is_file()), None) \
+            or by_name.get(Path(name).name.lower())
+        if hit is None:
+            broken.append(f"{rel}: [[{target}]]")
+        elif hit.suffix == ".md" and hit.resolve() != f.resolve():
+            edges.append((rel, hit.relative_to(root).as_posix()))
 
     for f in files:
         rel = f.relative_to(root).as_posix()
@@ -127,6 +151,9 @@ def main():
             imp = IMPORT.match(line.strip())
             if imp and not re.match(r"^(~|/|[A-Za-z]:)", imp.group(1)):  # home or absolute paths aren't the tree's
                 link(f, rel, imp.group(1))
+            if vault:
+                for m in WIKI.finditer(line):
+                    wikilink(f, rel, m.group(1))
             for m in LINK.finditer(line):
                 link(f, rel, m.group(1)[1:-1] if m.group(1).startswith("<") else m.group(1))
             if in_inputs and re.match(r"\s*[-*]\s", line):
