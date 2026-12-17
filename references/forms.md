@@ -2,7 +2,7 @@
 
 Each form is a recipe over the three primitives in SKILL.md: sequence, shelf, catalog. What changes is the repeating unit and what the structure optimizes for. All of them are drawn from production workspaces, not theory. The table that picks one lives in SKILL.md (Build mode, step 2).
 
-Contents: 1 Pipeline · 2 Record library · 3 Knowledge bundle · 4 Context map · 5 System map
+Contents: 1 Pipeline · 2 Record library · 3 Knowledge bundle · 4 Context map · 5 System map · Large shelves: search first
 
 ## 1. Pipeline — the production line
 
@@ -55,8 +55,11 @@ workspace/
 - Each record states its own status in one line (`status:` in the frontmatter of the record's `CONTEXT.md`), and the statuses form a small lifecycle (`briefed → active → archived`). `records/_index.md` is generated from them: `python -I _tools/index.py records`.
 - Naming convention doubles as an id scheme (`ht10-second-brain`: type + counter + slug).
 - Records can recurse: each record may internally be a mini knowledge bundle or pipeline (a person-record holding its own layered brain; a session-record holding its own six-stage line). Uniformity across records is what makes the library queryable.
+- **State is rewritten, history is appended.** A record that changes over time keeps `hot.md` (where it stands now, edited in place) and `log.md` (one dated line per event, append only). An agent that reads `CONTEXT.md`, `hot.md` and the end of `log.md` is up to date.
+- **A session ends in capture.** Before it closes, the agent adds a line to the record's `log.md` and updates `hot.md` if the state changed. If the record is not clear, the note goes to `records/_inbox.md` for the owner to file. Write this rule in `AGENTS.md`.
+- **The template grows from use.** If three records grow the same file or folder, add it to the template. One record's extra is an exception.
 
-**Watch for:** records drifting from the template shape (re-stamp them); status kept anywhere but the record itself; half-created records with only one file (finish the stamp or archive it).
+**Watch for:** records drifting from the template shape (re-stamp them); status kept anywhere but the record itself; half-created records with only one file (finish the stamp or archive it); history written into `hot.md`, or `log.md` edited after the fact.
 
 ## 3. Knowledge bundle — the product is the knowledge
 
@@ -118,3 +121,12 @@ workspace/
 ## 5. System map — a body of work as an edit graph
 
 The subject is a tree someone will change: a repository, a markdown vault, or both. Nouns become object cards, verbs become process cards, and `effects/` is an index into them, so a later agent can answer "what is this" and "what else moves" without slurping the tree. Its audit pipeline, card sections and walk test: [system-map.md](system-map.md).
+
+## Large shelves: search first
+
+If a shelf holds about a thousand notes or more, most of an agent's tokens go on grep and on reading files that do not answer. `_tools/search.py` (from `scripts/`) ranks the notes for some words with one SQLite full-text search and prints the best five, each with a snippet. One field test on about 3,000 notes measured about half the tokens per answer at the same accuracy; on a few hundred notes it saved nothing ("Half the Tokens", Glitch Cat Club, October 2026). Below that size, `_index.md` and links are enough.
+
+- Each search first updates the index for the notes that changed, so it needs no timer. The index is `_search.db` at the root: generated, never edited, kept out of git.
+- The frontmatter `title:` and `description:` are each note's summary row. Write the description in the words someone would search with.
+- Route to it from `AGENTS.md` with the optional search row in `entry.md`. The route says "open the hit before you state a fact from it", because a snippet is a pointer, not a source.
+- It is keyword search: it makes finding cheaper, not answers better. The route is an instruction, so a rare run skips it ([enforcement.md](enforcement.md)).

@@ -86,7 +86,7 @@ A cold agent, no memory of the sources:
 3. Do `quotes.py` and `links.py` pass, with no stub left in any `_index.md`?
 4. Open one concept. Does the unmarked paragraph say only what the quoted lines say? Anything beyond them sits under Note.
 5. Does any plan answer an Open item itself?
-6. Does one plan plus the concepts it names stay under about 8,000 tokens?
+6. Does one plan plus the concepts it names stay inside the step budget (SKILL.md invariant 7)?
 
 If a step fails, split or move files. Do not add a "how to read this bundle" note.
 

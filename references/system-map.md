@@ -110,7 +110,7 @@ A cold agent, no memory of the subject:
 3. Open one object card. Does it cite source, state the why, and give a first-order waterfall?
 4. From `effects/CONTEXT.md`, can it name what a stated change hits and what it does not?
 5. Follow one `See` link. Does it land on source, not another essay?
-6. Does the entry file, a hub and one card stay under about 8,000 tokens?
+6. Does the entry file, a hub and one card stay inside the step budget (SKILL.md invariant 7)?
 
 If a step fails, split or move files. Do not add a "how to read this map" novel.
 

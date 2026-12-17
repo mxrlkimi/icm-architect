@@ -20,6 +20,7 @@
 | {previous stage} passed its check | next numbered stage | the stage's check |
 | asked for status | scan `stages/*/output/` and any `check.md` | report what exists |
 | setting up for a new user | [questionnaire](setup/questionnaire.md) | answers written to `_shared/` |
+| {large shelves only} looking for a note | run `python -I _tools/search.py "words the note would use"`; if nothing fits, search once more with other words | the hit opened before you state a fact from it |
 
 ## The one rule
 
